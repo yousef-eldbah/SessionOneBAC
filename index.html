@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 1 | Foundations of Programming - Variables & Data Types</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    line-height: 1.8;
+    padding: 0;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 30px 20px 80px;
+  }
+
+  /* ===== HEADER ===== */
+  .main-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #1f6feb22, #8957e522);
+    border: 1px solid #30363d;
+    border-radius: 16px;
+    margin-bottom: 40px;
+  }
+  .main-header .badge {
+    display: inline-block;
+    background: #1f6feb;
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+  }
+  .main-header h1 {
+    font-size: 2.2em;
+    background: linear-gradient(90deg, #58a6ff, #d2a8ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+  }
+  .main-header p { color: #8b949e; font-size: 1.05em; }
+  .main-header .langs {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .lang-pill {
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.9em;
+    direction: ltr;
+  }
+  .pill-js { background: #f7df1e22; color: #f7df1e; border: 1px solid #f7df1e55; }
+  .pill-py { background: #3776ab22; color: #5fa8d3; border: 1px solid #3776ab55; }
+  .pill-cpp { background: #00599c22; color: #6cb4ee; border: 1px solid #00599c55; }
+
+  /* ===== TOC ===== */
+  .toc {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 20px 25px;
+    margin-bottom: 40px;
+  }
+  .toc h3 { color: #58a6ff; margin-bottom: 12px; font-size: 1.1em; }
+  .toc ol { padding-right: 20px; }
+  .toc li { margin-bottom: 6px; color: #c9d1d9; }
+  .toc a { color: #c9d1d9; text-decoration: none; }
+  .toc a:hover { color: #58a6ff; }
+
+  /* ===== SECTIONS ===== */
+  section {
+    margin-bottom: 50px;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #30363d;
+  }
+  .section-num {
+    background: #1f6feb;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  .section-title h2 {
+    color: #f0f6fc;
+    font-size: 1.5em;
+  }
+  .en-sub {
+    color: #8b949e;
+    font-size: 0.6em;
+    font-weight: normal;
+    display: block;
+    direction: ltr;
+    text-align: right;
+  }
+
+  .card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 22px 25px;
+    margin-bottom: 18px;
+  }
+  .card h3 {
+    color: #58a6ff;
+    margin-bottom: 10px;
+    font-size: 1.15em;
+  }
+  .card p, .card li { color: #c9d1d9; }
+  .card ul, .card ol { padding-right: 22px; margin-top: 8px; }
+  .card li { margin-bottom: 6px; }
+
+  .highlight-box {
+    background: #1f6feb15;
+    border-right: 4px solid #1f6feb;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 15px 0;
+  }
+  .highlight-box.warning {
+    background: #f8514915;
+    border-right-color: #f85149;
+  }
+  .highlight-box.success {
+    background: #3fb95015;
+    border-right-color: #3fb950;
+  }
+  .highlight-box strong { color: #f0f6fc; }
+
+  /* ===== ANALOGY BOX ===== */
+  .analogy {
+    display: flex;
+    gap: 16px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px 0;
+    align-items: flex-start;
+  }
+  .analogy .icon { font-size: 2.2em; flex-shrink: 0; }
+  .analogy-text strong { color: #d2a8ff; }
+
+  /* ===== CODE BLOCKS - ALWAYS LTR ===== */
+  .code-block {
+    direction: ltr;
+    text-align: left;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0;
+  }
+  .code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #21262d;
+    padding: 8px 16px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.85em;
+    border-bottom: 1px solid #30363d;
+  }
+  .code-header .dots { display: flex; gap: 6px; }
+  .code-header .dots span {
+    width: 11px; height: 11px; border-radius: 50%;
+  }
+  .dot-red { background: #ff5f56; }
+  .dot-yellow { background: #ffbd2e; }
+  .dot-green { background: #27c93f; }
+  .code-lang-label {
+    color: #8b949e;
+    font-weight: bold;
+  }
+  .code-block pre {
+    padding: 18px;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.92em;
+    line-height: 1.6;
+  }
+  .code-block code { color: #e6edf3; }
+
+  .cm { color: #8b949e; font-style: italic; } /* comment */
+  .kw { color: #ff7b72; }  /* keyword */
+  .tp { color: #79c0ff; }  /* type */
+  .st { color: #a5d6ff; }  /* string */
+  .nm { color: #79c0ff; }  /* number */
+  .fn { color: #d2a8ff; }  /* function */
+  .vr { color: #ffa657; }  /* variable name */
+  .op { color: #ff7b72; }  /* operator */
+
+  /* ===== TABLES ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    background: #0d1117;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th {
+    background: #1f6feb;
+    color: #fff;
+    padding: 12px 15px;
+    text-align: right;
+    font-size: 0.95em;
+  }
+  td {
+    padding: 11px 15px;
+    border-bottom: 1px solid #30363d;
+    color: #c9d1d9;
+    font-size: 0.93em;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) { background: #161b22; }
+  td.ltr-cell { direction: ltr; text-align: left; font-family: 'Consolas', monospace; color: #79c0ff; }
+
+  /* ===== 3-LANGUAGE COMPARISON GRID ===== */
+  .lang-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin: 15px 0;
+  }
+  @media (max-width: 800px) {
+    .lang-grid { grid-template-columns: 1fr; }
+  }
+  .lang-col {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #30363d;
+  }
+  .lang-col-header {
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+    direction: ltr;
+  }
+  .lc-js .lang-col-header { background: #f7df1e22; color: #f7df1e; }
+  .lc-py .lang-col-header { background: #3776ab22; color: #5fa8d3; }
+  .lc-cpp .lang-col-header { background: #00599c22; color: #6cb4ee; }
+  .lang-col pre {
+    direction: ltr;
+    text-align: left;
+    background: #0d1117;
+    padding: 14px;
+    font-family: 'Consolas', monospace;
+    font-size: 0.85em;
+    overflow-x: auto;
+    line-height: 1.7;
+    min-height: 100%;
+  }
+
+  /* ===== NAMING RULES ===== */
+  .rule-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 15px 0;
+  }
+  @media (max-width: 700px) { .rule-grid { grid-template-columns: 1fr; } }
+  .rule-card {
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .rule-good { background: #3fb95012; border: 1px solid #3fb95044; }
+  .rule-bad { background: #f8514912; border: 1px solid #f8514944; }
+  .rule-card h4 { margin-bottom: 8px; }
+  .rule-good h4 { color: #3fb950; }
+  .rule-bad h4 { color: #f85149; }
+  .rule-card code {
+    direction: ltr;
+    display: inline-block;
+    font-family: 'Consolas', monospace;
+    background: #0d1117;
+    padding: 2px 8px;
+    border-radius: 5px;
+    color: #e6edf3;
+    margin: 3px 0;
+  }
+
+  /* ===== MCQ ===== */
+  .mcq-item {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+  }
+  .mcq-q {
+    color: #f0f6fc;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+  .mcq-q .qnum {
+    background: #1f6feb;
+    color: #fff;
+    border-radius: 6px;
+    padding: 2px 10px;
+    font-size: 0.85em;
+    margin-left: 8px;
+  }
+  .mcq-options { padding-right: 10px; }
+  .mcq-options li {
+    list-style: none;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 9px 14px;
+    margin-bottom: 8px;
+    color: #c9d1d9;
+  }
+  .mcq-options li.correct {
+    border-color: #3fb950;
+    background: #3fb95015;
+    color: #3fb950;
+    font-weight: bold;
+  }
+  .mcq-options li .opt-label {
+    display: inline-block;
+    width: 24px;
+    font-weight: bold;
+    color: #58a6ff;
+  }
+  details.answer-toggle {
+    margin-top: 8px;
+  }
+  details.answer-toggle summary {
+    cursor: pointer;
+    color: #58a6ff;
+    font-size: 0.9em;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: #8b949e;
+    border-top: 1px solid #30363d;
+    margin-top: 50px;
+    font-size: 0.9em;
+  }
+
+  /* print */
+  @media print {
+    body { background: #fff; color: #000; }
+    .card, .toc, .main-header, .analogy, .mcq-item, .code-block { break-inside: avoid; }
+    section { break-inside: avoid-page; }
+  }
+
+  ::-webkit-scrollbar { height: 8px; width: 8px; }
+  ::-webkit-scrollbar-track { background: #0d1117; }
+  ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="main-header">
+    <span class="badge" style="direction:ltr;unicode-bidi:embed;display:inline-block">SESSION 01 &middot; <bdi>أساسيات البرمجة</bdi></span>
+    <h1>المتغيرات وأنواع البيانات</h1>
+    <p>Variables &amp; Data Types — JavaScript · Python · C++</p>
+    <div class="langs">
+      <span class="lang-pill pill-js">JavaScript</span>
+      <span class="lang-pill pill-py">Python</span>
+      <span class="lang-pill pill-cpp">C++</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <h3>📑 محتويات الدرس</h3>
+    <ol>
+      <li><a href="#s1">ما هي البرمجة؟ (What is Programming?)</a></li>
+      <li><a href="#s2">ما هو المتغير؟ (What is a Variable?)</a></li>
+      <li><a href="#s3">ليه محتاجين متغيرات؟ (Why do we need Variables?)</a></li>
+      <li><a href="#s4">أمثلة من الحياة الواقعية (Real Life Examples)</a></li>
+      <li><a href="#s5">أنواع البيانات (Data Types)</a></li>
+      <li><a href="#s6">إزاي تسمي متغير صح (Naming Rules)</a></li>
+      <li><a href="#s7">تعريف المتغيرات في الثلات لغات (Declaration)</a></li>
+      <li><a href="#s8">الطباعة (Printing / Output)</a></li>
+      <li><a href="#s9">جدول مقارنة سريع</a></li>
+      <li><a href="#s10">أخطاء شائعة (Common Mistakes)</a></li>
+      <li><a href="#s11">أسئلة اختيار من متعدد (MCQ)</a></li>
+    </ol>
+  </div>
+
+  <!-- ================= SECTION 1 ================= -->
+  <section id="s1">
+    <div class="section-title">
+      <div class="section-num">1</div>
+      <h2>ما هي البرمجة؟<span class="en-sub">What is Programming?</span></h2>
+    </div>
+    <div class="card">
+      <p>
+        البرمجة (Programming) ببساطة هي إنك تدي تعليمات للكمبيوتر عشان ينفذها بالترتيب،
+        زي ما إنت بتدي حد تعليمات يعمل حاجة معينة خطوة بخطوة.
+      </p>
+      <div class="analogy">
+        <div class="icon">🍳</div>
+        <div class="analogy-text">
+          <strong>تخيل إنك بتكتب وصفة طبخ (Recipe):</strong>
+          "حط البيض في الطبق → اخفق البيض → سخن الزيت → ضيف البيض في الطاسة".
+          ده بالظبط اللي بيحصل في الكود؛ الكمبيوتر هيمشي على التعليمات دي بالترتيب اللي إنت كتبته بالظبط.
+        </div>
+      </div>
+      <p>الكمبيوتر مش بيفهم عربي ولا إنجليزي عادي، فإحنا بنكتب التعليمات بلغة برمجة (Programming Language) زي JavaScript أو Python أو C++.</p>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 2 ================= -->
+  <section id="s2">
+    <div class="section-title">
+      <div class="section-num">2</div>
+      <h2>ما هو المتغير؟<span class="en-sub">What is a Variable?</span></h2>
+    </div>
+    <div class="card">
+      <p>
+        المتغير (Variable) هو <strong>مكان في ذاكرة الكمبيوتر (Memory)</strong> ليه اسم،
+        بنحط فيه قيمة (Value) عشان نقدر نستخدمها أو نغيرها تاني في أي وقت في الكود.
+      </p>
+      <div class="analogy">
+        <div class="icon">📦</div>
+        <div class="analogy-text">
+          <strong>المتغير = صندوق له اسم مكتوب عليه:</strong>
+          تخيل عندك صندوق وكاتب عليه "age" وحاطط جواه الرقم 18.
+          لما تيجي تستخدم اسم "age" في أي مكان، الكمبيوتر هيروح يجيب اللي جوه الصندوق ده.
+          وممكن تفتح الصندوق تاني وتغير اللي جواه (تحط 19 بدل 18) — عشان كده اسمه "متغير" لأن قيمته ممكن تتغير.
+        </div>
+      </div>
+      <div class="highlight-box">
+        <strong>Memory (الذاكرة):</strong> كل متغير بياخد له مكان (خانة) جوه ذاكرة الجهاز (RAM)،
+        واسم المتغير ده زي "العنوان" اللي بنستخدمه عشان نوصل للقيمة دي بسرعة من غير ما نعرف رقم الخانة الحقيقي في الذاكرة.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 3 ================= -->
+  <section id="s3">
+    <div class="section-title">
+      <div class="section-num">3</div>
+      <h2>ليه محتاجين المتغيرات؟<span class="en-sub">Why do we need Variables?</span></h2>
+    </div>
+    <div class="card">
+      <ul>
+        <li><strong>تخزين البيانات (Store Data):</strong> عشان نحفظ قيمة ونستخدمها تاني بدل ما نكتبها كل مرة.</li>
+        <li><strong>إعادة الاستخدام (Reusability):</strong> لو عندك اسم الطالب في متغير، تقدر تستخدمه في 10 أماكن في الكود من غير ما تكتبه 10 مرات.</li>
+        <li><strong>التعديل بسهولة (Easy to Update):</strong> لو غيرت القيمة في مكان واحد، كل الكود اللي بيستخدم المتغير ده هيتحدث تلقائي.</li>
+        <li><strong>القراءة والفهم (Readability):</strong> الكود بيبقى مفهوم أكتر، بدل ما تكتب الرقم 18 على طول، تكتب <code style="direction:ltr;display:inline-block">age</code> وأي حد يقرأ الكود يفهم إنه ده عمر.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 4 ================= -->
+  <section id="s4">
+    <div class="section-title">
+      <div class="section-num">4</div>
+      <h2>أمثلة من الحياة الواقعية<span class="en-sub">Real Life Examples</span></h2>
+    </div>
+    <div class="card">
+      <table>
+        <tr><th>المثال (Example)</th><th>زي إيه في البرمجة</th></tr>
+        <tr><td>اسمك على بطاقة الرقم القومي</td><td class="ltr-cell">let name = "Ahmed";</td></tr>
+        <tr><td>الرصيد في محفظتك (بيزيد وبينقص)</td><td class="ltr-cell">let balance = 500;</td></tr>
+        <tr><td>درجة حرارة الجو دلوقتي</td><td class="ltr-cell">let temperature = 32.5;</td></tr>
+        <tr><td>هل الطالب ناجح ولا لأ (نعم/لا)</td><td class="ltr-cell">let isPassed = true;</td></tr>
+        <tr><td>عدد الطلاب في الفصل</td><td class="ltr-cell">let studentsCount = 30;</td></tr>
+      </table>
+      <p>كل قيمة من دول ممكن تتغير: رصيدك في المحفظة بيزيد لما تشتغل وبينقص لما تصرف — بالظبط زي المتغير في الكود.</p>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 5 ================= -->
+  <section id="s5">
+    <div class="section-title">
+      <div class="section-num">5</div>
+      <h2>أنواع البيانات<span class="en-sub">Data Types</span></h2>
+    </div>
+    <div class="card">
+      <p>كل متغير بيخزن نوع معين من البيانات. أهم الأنواع الأساسية (Primitive Data Types):</p>
+      <table>
+        <tr>
+          <th>النوع (Type)</th>
+          <th>الوصف بالعربي</th>
+          <th>مثال</th>
+        </tr>
+        <tr>
+          <td><strong>Integer / Number (int)</strong></td>
+          <td>أرقام صحيحة، من غير فاصلة عشرية</td>
+          <td class="ltr-cell">25, -10, 0</td>
+        </tr>
+        <tr>
+          <td><strong>Float / Double</strong></td>
+          <td>أرقام عشرية (فيها فاصلة)</td>
+          <td class="ltr-cell">3.14, 9.99</td>
+        </tr>
+        <tr>
+          <td><strong>String</strong></td>
+          <td>نص أو سلسلة حروف، بين علامتي تنصيص</td>
+          <td class="ltr-cell">"Ahmed", 'Hello'</td>
+        </tr>
+        <tr>
+          <td><strong>Boolean</strong></td>
+          <td>قيمة منطقية: صح أو غلط فقط</td>
+          <td class="ltr-cell">true, false</td>
+        </tr>
+        <tr>
+          <td><strong>Char</strong> (في C++ بس)</td>
+          <td>حرف واحد بس</td>
+          <td class="ltr-cell">'A', 'x'</td>
+        </tr>
+        <tr>
+          <td><strong>Undefined / None / null</strong></td>
+          <td>متغير اتعرف من غير ما ياخد قيمة</td>
+          <td class="ltr-cell">undefined, None</td>
+        </tr>
+      </table>
+
+      <div class="highlight-box">
+        <strong>الفرق المهم بين الأنواع:</strong>
+        الـ <code style="direction:ltr;display:inline-block">Integer</code> بياخد أرقام صحيحة بس، لو حطيت فاصلة بيبقى <code style="direction:ltr;display:inline-block">Float</code>.
+        الـ <code style="direction:ltr;display:inline-block">String</code> أي حاجة جوه علامتي تنصيص حتى لو رقم بتتحول لنص — يعني <code style="direction:ltr;display:inline-block">"5"</code> دي String مش رقم!
+        والـ <code style="direction:ltr;display:inline-block">Boolean</code> دايمًا قيمتين بس مفيش تالتة.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🔍 إزاي أعرف نوع المتغير؟ (Checking the Type)</h3>
+      <div class="lang-grid">
+        <div class="lang-col lc-js">
+          <div class="lang-col-header">JavaScript</div>
+          <pre><code><span class="kw">let</span> <span class="vr">age</span> <span class="op">=</span> <span class="nm">18</span>;
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="kw">typeof</span> <span class="vr">age</span>);
+<span class="cm">// "number"</span></code></pre>
+        </div>
+        <div class="lang-col lc-py">
+          <div class="lang-col-header">Python</div>
+          <pre><code><span class="vr">age</span> <span class="op">=</span> <span class="nm">18</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="vr">age</span>))
+<span class="cm"># &lt;class 'int'&gt;</span></code></pre>
+        </div>
+        <div class="lang-col lc-cpp">
+          <div class="lang-col-header">C++</div>
+          <pre><code><span class="cm">// In C++ you decide the</span>
+<span class="cm">// type yourself when declaring</span>
+<span class="tp">int</span> <span class="vr">age</span> <span class="op">=</span> <span class="nm">18</span>;
+<span class="cm">// type is known: int</span></code></pre>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <strong>ملاحظة مهمة:</strong> JavaScript و Python نوعهم "Dynamic Typing" يعني مش لازم تكتب نوع المتغير، الكمبيوتر بيكتشفه لوحده وقت التشغيل.
+        أما C++ نوعها "Static Typing" يعني <u>لازم</u> تكتب نوع المتغير بنفسك وقت ما بتعرّفه، ومينفعش تغيره لنوع تاني بعد كده.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 6 ================= -->
+  <section id="s6">
+    <div class="section-title">
+      <div class="section-num">6</div>
+      <h2>إزاي تسمي متغير صح<span class="en-sub">Variable Naming Rules</span></h2>
+    </div>
+    <div class="card">
+      <p>مش أي اسم تقدر تدّيه للمتغير، فيه قواعد لازم تتبعها في الثلات لغات:</p>
+      <ul>
+        <li>الاسم لازم يبدأ بحرف، أو <code style="direction:ltr;display:inline-block">_</code> (underscore)، ومينفعش يبدأ برقم.</li>
+        <li>مينفعش يكون فيه مسافات (Spaces) في اسم المتغير.</li>
+        <li>مينفعش يكون اسم محجوز (Reserved Keyword) زي <code style="direction:ltr;display:inline-block">let</code> أو <code style="direction:ltr;display:inline-block">if</code> أو <code style="direction:ltr;display:inline-block">int</code>.</li>
+        <li>الأسماء حساسة لحالة الأحرف (Case Sensitive) يعني <code style="direction:ltr;display:inline-block">age</code> مختلف عن <code style="direction:ltr;display:inline-block">Age</code>.</li>
+        <li>الأفضل تستخدم أسماء معبّرة (Meaningful) تشرح نفسها زي <code style="direction:ltr;display:inline-block">studentName</code> بدل <code style="direction:ltr;display:inline-block">x</code>.</li>
+      </ul>
+
+      <div class="rule-grid">
+        <div class="rule-card rule-good">
+          <h4>✅ أسماء صحيحة</h4>
+          <code>age</code><br>
+          <code>student_name</code><br>
+          <code>studentAge</code><br>
+          <code>_temp</code><br>
+          <code>total2</code>
+        </div>
+        <div class="rule-card rule-bad">
+          <h4>❌ أسماء غلط</h4>
+          <code>2age</code> (بيبدأ برقم)<br>
+          <code>student name</code> (فيها مسافة)<br>
+          <code>int</code> (كلمة محجوزة)<br>
+          <code>my-age</code> (فيها شرطة -)
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <strong>الـ Style المتعارف عليه (Naming Convention):</strong><br>
+        • JavaScript &amp; C++: غالبًا بنستخدم <code style="direction:ltr;display:inline-block">camelCase</code> مثل <code style="direction:ltr;display:inline-block">studentName</code><br>
+        • Python: غالبًا بنستخدم <code style="direction:ltr;display:inline-block">snake_case</code> مثل <code style="direction:ltr;display:inline-block">student_name</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 7 ================= -->
+  <section id="s7">
+    <div class="section-title">
+      <div class="section-num">7</div>
+      <h2>تعريف المتغيرات في الثلات لغات<span class="en-sub">Variable Declaration</span></h2>
+    </div>
+
+    <div class="card">
+      <h3>🟨 أولًا: JavaScript</h3>
+      <p>في JS بنستخدم <code style="direction:ltr;display:inline-block">let</code> (المتغير ممكن يتغير)، أو <code style="direction:ltr;display:inline-block">const</code> (قيمة ثابتة مينفعش تتغير)، أو <code style="direction:ltr;display:inline-block">var</code> (طريقة قديمة، بنتجنبها دلوقتي).</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></span>
+          <span class="code-lang-label">variables.js</span>
+        </div>
+        <pre><code><span class="cm">// Integer</span>
+<span class="kw">let</span> <span class="vr">age</span> <span class="op">=</span> <span class="nm">18</span>;
+
+<span class="cm">// Float</span>
+<span class="kw">let</span> <span class="vr">price</span> <span class="op">=</span> <span class="nm">99.5</span>;
+
+<span class="cm">// String</span>
+<span class="kw">let</span> <span class="vr">studentName</span> <span class="op">=</span> <span class="st">"Ahmed"</span>;
+
+<span class="cm">// Boolean</span>
+<span class="kw">let</span> <span class="vr">isPassed</span> <span class="op">=</span> <span class="kw">true</span>;
+
+<span class="cm">// Constant (can't be changed)</span>
+<span class="kw">const</span> <span class="vr">PI</span> <span class="op">=</span> <span class="nm">3.14</span>;</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🔵 ثانيًا: Python</h3>
+      <p>في Python التعريف أبسط حاجة؛ تكتب اسم المتغير = القيمة على طول، من غير أي كلمة قبله.</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></span>
+          <span class="code-lang-label">variables.py</span>
+        </div>
+        <pre><code><span class="cm"># Integer</span>
+<span class="vr">age</span> <span class="op">=</span> <span class="nm">18</span>
+
+<span class="cm"># Float</span>
+<span class="vr">price</span> <span class="op">=</span> <span class="nm">99.5</span>
+
+<span class="cm"># String</span>
+<span class="vr">student_name</span> <span class="op">=</span> <span class="st">"Ahmed"</span>
+
+<span class="cm"># Boolean</span>
+<span class="vr">is_passed</span> <span class="op">=</span> <span class="kw">True</span>
+
+<span class="cm"># Python convention: constants written in CAPS</span>
+<span class="vr">PI</span> <span class="op">=</span> <span class="nm">3.14</span></code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🟦 ثالثًا: C++</h3>
+      <p>في C++ لازم تكتب نوع المتغير قبل اسمه، وكل سطر لازم ينتهي بـ Semicolon <code style="direction:ltr;display:inline-block">;</code>.</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></span>
+          <span class="code-lang-label">variables.cpp</span>
+        </div>
+        <pre><code><span class="cm">// Integer</span>
+<span class="tp">int</span> <span class="vr">age</span> <span class="op">=</span> <span class="nm">18</span>;
+
+<span class="cm">// Float</span>
+<span class="tp">float</span> <span class="vr">price</span> <span class="op">=</span> <span class="nm">99.5</span>;
+
+<span class="cm">// String (needs &lt;string&gt; library)</span>
+<span class="tp">string</span> <span class="vr">studentName</span> <span class="op">=</span> <span class="st">"Ahmed"</span>;
+
+<span class="cm">// Boolean</span>
+<span class="tp">bool</span> <span class="vr">isPassed</span> <span class="op">=</span> <span class="kw">true</span>;
+
+<span class="cm">// Char (single character)</span>
+<span class="tp">char</span> <span class="vr">grade</span> <span class="op">=</span> <span class="st">'A'</span>;
+
+<span class="cm">// Constant</span>
+<span class="kw">const</span> <span class="tp">float</span> <span class="vr">PI</span> <span class="op">=</span> <span class="nm">3.14</span>;</code></pre>
+      </div>
+      <div class="highlight-box warning">
+        <strong>لازم تعرف:</strong> عشان تستخدم <code style="direction:ltr;display:inline-block">string</code> في C++ لازم تكتب <code style="direction:ltr;display:inline-block">#include &lt;string&gt;</code> فوق الكود، وعشان <code style="direction:ltr;display:inline-block">cout</code>/<code style="direction:ltr;display:inline-block">cin</code> لازم <code style="direction:ltr;display:inline-block">#include &lt;iostream&gt;</code>.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 8 ================= -->
+  <section id="s8">
+    <div class="section-title">
+      <div class="section-num">8</div>
+      <h2>الطباعة (إخراج النتيجة)<span class="en-sub">Printing / Output</span></h2>
+    </div>
+    <div class="card">
+      <p>بعد ما نعرّف المتغيرات، محتاجين نطبعها على الشاشة عشان نشوف قيمتها. كل لغة ليها أمر طباعة مختلف:</p>
+      <div class="lang-grid">
+        <div class="lang-col lc-js">
+          <div class="lang-col-header">JavaScript</div>
+          <pre><code><span class="kw">let</span> <span class="vr">age</span> <span class="op">=</span> <span class="nm">18</span>;
+<span class="kw">let</span> <span class="vr">name</span> <span class="op">=</span> <span class="st">"Ahmed"</span>;
+
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="vr">age</span>);
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="vr">name</span>);
+
+<span class="cm">// Template literal</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="st">`Name: ${</span><span class="vr">name</span><span class="st">}`</span>);</code></pre>
+        </div>
+        <div class="lang-col lc-py">
+          <div class="lang-col-header">Python</div>
+          <pre><code><span class="vr">age</span> <span class="op">=</span> <span class="nm">18</span>
+<span class="vr">name</span> <span class="op">=</span> <span class="st">"Ahmed"</span>
+
+<span class="fn">print</span>(<span class="vr">age</span>)
+<span class="fn">print</span>(<span class="vr">name</span>)
+
+<span class="cm"># f-string</span>
+<span class="fn">print</span>(<span class="st">f"Name: {</span><span class="vr">name</span><span class="st">}"</span>)</code></pre>
+        </div>
+        <div class="lang-col lc-cpp">
+          <div class="lang-col-header">C++</div>
+          <pre><code><span class="op">#include</span> <span class="st">&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+  <span class="tp">int</span> <span class="vr">age</span> <span class="op">=</span> <span class="nm">18</span>;
+  <span class="vr">cout</span> <span class="op">&lt;&lt;</span> <span class="vr">age</span>;
+  <span class="vr">cout</span> <span class="op">&lt;&lt;</span> <span class="st">"\n"</span>;
+  <span class="kw">return</span> <span class="nm">0</span>;
+}</code></pre>
+        </div>
+      </div>
+      <div class="highlight-box success">
+        <strong>لاحظ معايا:</strong> JS بتستخدم <code style="direction:ltr;display:inline-block">console.log()</code>، وPython بتستخدم <code style="direction:ltr;display:inline-block">print()</code>، وC++ بتستخدم <code style="direction:ltr;display:inline-block">cout &lt;&lt;</code>.
+        وفي C++ كل كود لازم يكون جوه دالة <code style="direction:ltr;display:inline-block">main()</code> عشان يشتغل.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 9 ================= -->
+  <section id="s9">
+    <div class="section-title">
+      <div class="section-num">9</div>
+      <h2>جدول مقارنة سريع<span class="en-sub">Quick Comparison Table</span></h2>
+    </div>
+    <div class="card">
+      <table>
+        <tr>
+          <th>المقارنة</th>
+          <th>JavaScript</th>
+          <th>Python</th>
+          <th>C++</th>
+        </tr>
+        <tr>
+          <td>تحديد النوع</td>
+          <td class="ltr-cell">Dynamic</td>
+          <td class="ltr-cell">Dynamic</td>
+          <td class="ltr-cell">Static</td>
+        </tr>
+        <tr>
+          <td>كلمة التعريف</td>
+          <td class="ltr-cell">let / const</td>
+          <td class="ltr-cell">— (بدون كلمة)</td>
+          <td class="ltr-cell">int, float, string...</td>
+        </tr>
+        <tr>
+          <td>نهاية السطر</td>
+          <td class="ltr-cell">;</td>
+          <td class="ltr-cell">بدون شيء</td>
+          <td class="ltr-cell">;</td>
+        </tr>
+        <tr>
+          <td>أمر الطباعة</td>
+          <td class="ltr-cell">console.log()</td>
+          <td class="ltr-cell">print()</td>
+          <td class="ltr-cell">cout &lt;&lt;</td>
+        </tr>
+        <tr>
+          <td>القيمة المنطقية</td>
+          <td class="ltr-cell">true / false</td>
+          <td class="ltr-cell">True / False</td>
+          <td class="ltr-cell">true / false</td>
+        </tr>
+        <tr>
+          <td>أسلوب التسمية الشائع</td>
+          <td class="ltr-cell">camelCase</td>
+          <td class="ltr-cell">snake_case</td>
+          <td class="ltr-cell">camelCase</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 10 ================= -->
+  <section id="s10">
+    <div class="section-title">
+      <div class="section-num">10</div>
+      <h2>أخطاء شائعة<span class="en-sub">Common Mistakes</span></h2>
+    </div>
+    <div class="card">
+      <div class="highlight-box warning">
+        <strong>❌ خطأ 1:</strong> نسيان الـ Semicolon <code style="direction:ltr;display:inline-block">;</code> في نهاية السطر في JS أو C++.
+      </div>
+      <div class="highlight-box warning">
+        <strong>❌ خطأ 2:</strong> استخدام علامات تنصيص حول رقم بالغلط: <code style="direction:ltr;display:inline-block">"18"</code> دي String مش Integer، فلو حاولت تجمعها مع رقم تاني ممكن تطلع نتيجة غلط (في JS مثلًا).
+      </div>
+      <div class="highlight-box warning">
+        <strong>❌ خطأ 3:</strong> البدء باسم متغير برقم زي <code style="direction:ltr;display:inline-block">1name</code> — ده ممنوع في كل اللغات الثلاثة.
+      </div>
+      <div class="highlight-box warning">
+        <strong>❌ خطأ 4:</strong> في C++ نسيان تحديد نوع المتغير، أو محاولة تخزين نص جوه متغير <code style="direction:ltr;display:inline-block">int</code>.
+      </div>
+      <div class="highlight-box warning">
+        <strong>❌ خطأ 5:</strong> في Python الانتباه لحالة الأحرف في <code style="direction:ltr;display:inline-block">True</code> و <code style="direction:ltr;display:inline-block">False</code> — لازم أول حرف كابيتال، مختلف عن JS وC++ اللي بتكون كلها small letters.
+      </div>
+      <div class="highlight-box warning">
+        <strong>❌ خطأ 6:</strong> استخدام مسافة في اسم المتغير زي <code style="direction:ltr;display:inline-block">student name</code> بدل <code style="direction:ltr;display:inline-block">studentName</code> أو <code style="direction:ltr;display:inline-block">student_name</code>.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 11 - MCQ ================= -->
+  <section id="s11">
+    <div class="section-title">
+      <div class="section-num">11</div>
+      <h2>أسئلة اختيار من متعدد<span class="en-sub">MCQ Questions</span></h2>
+    </div>
+    <div class="card">
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="qnum">Q1</span>المتغير (Variable) هو إيه؟</div>
+        <ul class="mcq-options">
+          <li><span class="opt-label">A)</span> كلمة محجوزة في اللغة</li>
+          <li class="correct"><span class="opt-label">B)</span> مكان في الذاكرة له اسم بنخزن فيه قيمة</li>
+          <li><span class="opt-label">C)</span> نوع من أنواع البرامج</li>
+          <li><span class="opt-label">D)</span> شاشة إخراج البيانات</li>
+        </ul>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="qnum">Q2</span>أي من القيم التالية هي من نوع Boolean؟</div>
+        <ul class="mcq-options">
+          <li><span class="opt-label">A)</span> "true"</li>
+          <li class="correct"><span class="opt-label">B)</span> true</li>
+          <li><span class="opt-label">C)</span> 1.0</li>
+          <li><span class="opt-label">D)</span> 'T'</li>
+        </ul>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="qnum">Q3</span>أي اسم متغير صحيح في الثلاث لغات؟</div>
+        <ul class="mcq-options">
+          <li><span class="opt-label">A)</span> 1student</li>
+          <li><span class="opt-label">B)</span> student name</li>
+          <li class="correct"><span class="opt-label">C)</span> student_name</li>
+          <li><span class="opt-label">D)</span> int</li>
+        </ul>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="qnum">Q4</span>في لغة C++، أي لغة من النوع Static Typing تعني إيه؟</div>
+        <ul class="mcq-options">
+          <li><span class="opt-label">A)</span> النوع بيتحدد تلقائي وقت التشغيل</li>
+          <li class="correct"><span class="opt-label">B)</span> لازم تحدد نوع المتغير بنفسك وقت التعريف</li>
+          <li><span class="opt-label">C)</span> المتغير مينفعش يتغير أبدًا</li>
+          <li><span class="opt-label">D)</span> مفيش أنواع بيانات أصلًا</li>
+        </ul>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="qnum">Q5</span>أمر الطباعة في Python هو؟</div>
+        <ul class="mcq-options">
+          <li><span class="opt-label">A)</span> console.log()</li>
+          <li class="correct"><span class="opt-label">B)</span> print()</li>
+          <li><span class="opt-label">C)</span> cout</li>
+          <li><span class="opt-label">D)</span> echo()</li>
+        </ul>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="qnum">Q6</span>القيمة 99.5 من أي نوع بيانات؟</div>
+        <ul class="mcq-options">
+          <li><span class="opt-label">A)</span> Integer</li>
+          <li class="correct"><span class="opt-label">B)</span> Float</li>
+          <li><span class="opt-label">C)</span> String</li>
+          <li><span class="opt-label">D)</span> Boolean</li>
+        </ul>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="qnum">Q7</span>في JavaScript، أي كلمة بنستخدمها لمتغير قيمته ثابتة لا تتغير؟</div>
+        <ul class="mcq-options">
+          <li><span class="opt-label">A)</span> let</li>
+          <li><span class="opt-label">B)</span> var</li>
+          <li class="correct"><span class="opt-label">C)</span> const</li>
+          <li><span class="opt-label">D)</span> static</li>
+        </ul>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="qnum">Q8</span>القيمة "25" (بين علامتي تنصيص) تعتبر من نوع:</div>
+        <ul class="mcq-options">
+          <li><span class="opt-label">A)</span> Integer</li>
+          <li class="correct"><span class="opt-label">B)</span> String</li>
+          <li><span class="opt-label">C)</span> Float</li>
+          <li><span class="opt-label">D)</span> Boolean</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    Mindloop Academy — Foundations of Programming Course | Session 1: Variables &amp; Data Types
+  </footer>
+
+</div>
+</body>
+</html>
